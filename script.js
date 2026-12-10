@@ -11,14 +11,249 @@ const modalTitle=document.querySelector('#modalTitle'), modalNumber=document.que
 const trackDot=document.querySelector('#trackDot');
 const tracks=['./assets/audio/marble-room.mp3','./assets/audio/soft-groove.mp3']; let trackIndex=0;
 const projectData={
- "01":["TAA Education & Events","Content / Exhibitions / Operations","2025 — Present","Daily social creatives, flyers and Instagram Reels, alongside large-scale exhibition operations with 2,500+ footfall and client coordination."],
- "02":["SparkHive","Founder / Community / Startups","2025 — Present","A grassroots founder-led community for aspiring entrepreneurs, built through live sessions, founder stories and collaboration."],
- "03":["Cloothz.Classy","Brand / Fashion / D2C","2024","A Gen-Z fashion D2C brand focused on visual storytelling, brand identity and product-market fit."],
- "04":["UNEP FI","Research / Sustainability / Campaign","2023","Sustainable finance research, stakeholder coordination and contribution to the European taxonomy campaign."]
+ "01": {
+  "title": "Lexpure",
+  "tags": "Brand Film / Campaign Communication / Integrated Campaign",
+  "withline": "Featuring Kareena Kapoor Khan",
+  "role": "Campaign thought, communication & creative direction",
+  "lead": "How do you make people remember what's inside an RO?",
+  "sections": [
+   [
+    "The idea",
+    [
+     "That was the thought behind building Lexpure's brand communication. I wanted to put the spotlight on the components that do the real work, with Kareena Kapoor Khan bringing the idea to life.",
+     "I worked on shaping the campaign thought, communication and creative direction, taking it from an idea to a larger brand campaign."
+    ]
+   ],
+   [
+    "Campaign extensions",
+    [
+     "And it didn't stay on Instagram. I took the idea across digital, OTT, television, cricket, cinema and technician communication.",
+     "And the brand grew along the way."
+    ]
+   ]
+  ],
+  "stats": [
+   [
+    "8K → 1L",
+    "Instagram followers"
+   ],
+   [
+    "50M+",
+    "Media reach"
+   ],
+   [
+    "150+",
+    "Cinema screens"
+   ]
+  ],
+  "note": "Growth and campaign reach over an eight-month period."
+ },
+ "02": {
+  "title": "Ranjit",
+  "tags": "Campaign Ideation / DVCs / Integrated Campaign",
+  "withline": "Featuring Ayushmann Khurrana",
+  "role": "Campaign ideation, scripting, DVCs & social media",
+  "lead": "How do you make people see Ranjit beyond vests?",
+  "sections": [
+   [
+    "The challenge",
+    [
+     "That was the challenge. Ranjit had strong legacy recognition, but people largely associated the brand with one product category. The idea was to introduce its complete innerwear range without losing that familiarity."
+    ]
+   ],
+   [
+    "The campaign — featuring Ayushmann Khurrana",
+    [
+     "I shaped the campaign thought “Janhit Mein Ranjit” and led its creative development — from campaign ideation and scripting to DVCs and social media communication."
+    ]
+   ],
+   [
+    "Campaign extensions",
+    [
+     "From the brand film to social media, television, OTT and outdoor — I took the campaign across multiple touchpoints to make Ranjit's bigger story visible.",
+     "And the campaign made its presence felt."
+    ]
+   ]
+  ],
+  "stats": [
+   [
+    "25M+",
+    "Social media reach"
+   ],
+   [
+    "100+",
+    "Outdoor hoardings"
+   ],
+   [
+    "30M",
+    "OTT reach"
+   ],
+   [
+    "10+",
+    "TV channels — DVC rollout"
+   ]
+  ],
+  "note": ""
+ },
+ "03": {
+  "title": "Hadvani's",
+  "tags": "Brand Building / Brand Positioning / Packaging / Campaign & Social Media",
+  "withline": "Premium snacking — Gokul",
+  "role": "Brand identity, positioning, packaging & campaign",
+  "lead": "What if every bite came with a memory?",
+  "sections": [
+   [
+    "The brand",
+    [
+     "That became the starting point for Hadvani's — a premium snacking brand from Gokul built around nostalgia. From shaping the brand identity and positioning to developing its packaging and communication, I brought the idea of traditional flavours and familiar memories into the heart of the brand."
+    ]
+   ],
+   [
+    "The packaging — more than just a pack",
+    [
+     "I developed the idea of turning every pack into a little piece of storytelling. Each pack carried a story inspired by the past, giving the packaging its own character and helping Hadvani's stand apart on the shelf."
+    ]
+   ],
+   [
+    "The campaign — Dil Se Namkeen",
+    [
+     "The nostalgia didn't stop at packaging. I shaped the brand's launch campaign around “Dil Se Namkeen”, carrying the same thought into social media and everyday content — turning familiar traditions, stories and memories into reasons to connect with the brand."
+    ]
+   ]
+  ],
+  "stats": [],
+  "note": ""
+ },
+ "04": {
+  "title": "Parksyde",
+  "tags": "Real Estate Brand Building / Campaigns / Brand Communication",
+  "withline": "Real estate — Nashik",
+  "role": "Positioning, campaign concepts & social media",
+  "lead": "Selling spaces is one thing. Making people imagine a life there is another.",
+  "sections": [
+   [
+    "The brand",
+    [
+     "Working with Parksyde, a leading real estate brand from Nashik, I focused on making its projects stand out through sharper positioning, fresh campaign ideas and engaging brand communication.",
+     "From project launches and property promotions to social media content, I developed campaign concepts and creative directions around what made each project worth noticing."
+    ]
+   ],
+   [
+    "Different projects. Fresh perspectives. Stronger brand presence.",
+    [
+     "I worked across the brand's marketing, shaping its social media presence and developing campaigns for different project requirements — bringing consistency to the brand without making every communication look the same.",
+     "And the growth followed."
+    ]
+   ]
+  ],
+  "stats": [
+   [
+    "200%",
+    "Growth in social media presence"
+   ],
+   [
+    "100%",
+    "Growth in reach"
+   ],
+   [
+    "120%",
+    "Improvement in overall brand visibility across online and offline channels"
+   ]
+  ],
+  "note": ""
+ },
+ "05": {
+  "title": "Jivraj9",
+  "tags": "Brand Communication / Social Media / Campaign Ideation / Outdoor",
+  "withline": "Featuring Neena Gupta",
+  "role": "Brand communication, campaign planning & social media",
+  "lead": "A strong cup of tea. A stronger brand voice.",
+  "sections": [
+   [
+    "The brand",
+    [
+     "I managed Jivraj9's brand communication end to end, from day-to-day social media to campaign planning and creative development — building a consistent voice across platforms and outdoor touchpoints."
+    ]
+   ],
+   [
+    "Kadak hai, par kadwi nahi.",
+    [
+     "Featuring Neena Gupta, the campaign captured a simple product truth: tea should be strong, never bitter. I planned and developed the campaign communication, extending the central idea beyond the film to outdoor hoardings and the brand's wider presence."
+    ]
+   ],
+   [
+    "Beyond the campaign",
+    [
+     "I managed Jivraj9's Instagram, Facebook and YouTube presence, overseeing daily content and communication. I also planned and developed social media extensions of the campaign, adapting its core message across formats while keeping the brand voice consistent.",
+     "One brand. One clear voice. Every touchpoint connected."
+    ]
+   ]
+  ],
+  "stats": [],
+  "note": ""
+ },
+ "06": {
+  "title": "Kallisto Miorah",
+  "tags": "Brand Building / Brand Positioning / Campaign Ideation / Digital Communication",
+  "withline": "Featuring Tara Sutaria",
+  "role": "Identity, positioning, voice & campaign",
+  "lead": "From a brand name to a distinct identity.",
+  "sections": [
+   [
+    "The brand",
+    [
+     "Kallisto Miorah was a brand-building journey from the ground up. I worked on shaping its identity, positioning, personality and tone of voice — giving the label a distinct space in contemporary women's fashion."
+    ]
+   ],
+   [
+    "Shift the power play.",
+    [
+     "With Tara Sutaria as the brand ambassador, I helped conceptualise and develop the campaign around a simple thought: power doesn't always have to be loud; confidence can be quiet, assured and effortless.",
+     "From the campaign idea and creative direction to its digital rollout, I worked on bringing this positioning to life and building Kallisto Miorah's presence across India.",
+     "Building the identity. Defining the voice. Giving the brand its first big statement."
+    ]
+   ]
+  ],
+  "stats": [],
+  "note": ""
+ },
+ "07": {
+  "title": "JadeBlue",
+  "tags": "Campaign Ideation / Film Scripting / Creative Direction / Integrated Communication",
+  "withline": "Featuring Jasprit Bumrah",
+  "role": "Campaign ideation, film scripting & creative direction",
+  "lead": "Two campaigns. Two different ways to make JadeBlue stand out.",
+  "sections": [
+   [
+    "JadeBlue × Outstation — Wear the blue, feel the beat.",
+    [
+     "The idea was to bring JadeBlue closer to a younger audience by connecting fashion with music and youth culture.",
+     "I conceptualised the campaign and led its creative development, including the film script and campaign communication. I also planned its extensions across digital and social media, adapting the idea for different formats and touchpoints, including outdoor hoardings and print."
+    ]
+   ],
+   [
+    "JB × JB — Har avsar ko banaye yaadgaar.",
+    [
+     "Two JBs. One memorable association.",
+     "Bringing JadeBlue and Jasprit Bumrah together, I developed the campaign thought and led the creative journey from the core idea and full film script to the campaign extensions.",
+     "I also shaped how the campaign travelled across digital, social media and outdoor hoardings, ensuring the same thought connected every touchpoint."
+    ]
+   ]
+  ],
+  "stats": [],
+  "note": ""
+ }
 };
+const modalWith=document.querySelector('#modalWith'), modalBody=document.querySelector('#modalBody'), modalStats=document.querySelector('#modalStats'), modalRole=document.querySelector('#modalRole');
 function openProject(id){
  const p=projectData[id]; if(!p)return;
- modalNumber.textContent=id; modalTitle.textContent=p[0]; modalCategory.textContent=p[1]; modalYear.textContent=p[2]; modalDescription.textContent=p[3];
+ modalNumber.textContent=id; modalTitle.textContent=p.title; modalCategory.textContent=p.tags; modalWith.textContent=p.withline; modalRole.textContent='Role — '+p.role;
+ let h='<p class="modal-lead">'+p.lead+'</p>';
+ p.sections.forEach(s=>{h+='<h4>'+s[0]+'</h4>'+s[1].map(t=>'<p>'+t+'</p>').join('')});
+ modalBody.innerHTML=h;
+ modalStats.innerHTML=p.stats.map(s=>'<div><b>'+s[0]+'</b><small>'+s[1]+'</small></div>').join('')+(p.stats.length&&p.note?'<em>'+p.note+'</em>':'');
+ modal.scrollTop=0;
  modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
 }
 function closeProject(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
@@ -108,6 +343,7 @@ document.querySelectorAll('.object-project').forEach(el=>{
 
 document.querySelectorAll('.real-box').forEach(card=>{
   const box=card.querySelector('.box-3d');
+  if(!box)return;
   card.addEventListener('pointermove',e=>{
     if(window.matchMedia('(pointer:coarse)').matches)return;
     const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
@@ -293,3 +529,16 @@ creativeIntro?.addEventListener('pointermove',e=>{
  });
  field.addEventListener('pointerleave',()=>{if(engine)engine.style.transform=''});
 })();
+
+
+/* V25 content wiring: wall frames, case cards and keyboard access open the case-study modal */
+document.querySelectorAll('.wall-frame[data-project],.case-card[data-project]').forEach(el=>{
+  el.addEventListener('click',()=>openProject(el.dataset.project));
+  el.addEventListener('mouseenter',()=>cursor.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>cursor.classList.remove('hover'));
+});
+document.querySelectorAll('.wall-frame[href],.hire-btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cursor.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>cursor.classList.remove('hover'));
+});
+document.querySelectorAll('.object-project').forEach(el=>el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openProject(el.dataset.project)}}));
