@@ -3600,18 +3600,6 @@ body.intro-active .hv-heart{opacity:0}
 .atom3d .engine-core{inset:36%!important;background:radial-gradient(circle at 32% 26%,#fffbd0 0,#f7ee2a 12%,#a99bff 45%,#ee5a8f 78%,#3a1830 100%)!important;
   box-shadow:inset -14px -18px 30px rgba(20,0,30,.45),inset 8px 10px 18px rgba(255,255,255,.25),0 0 80px rgba(138,124,255,.28)!important}
 
-/* V64 — intro: brand photos orbit the core in 3D (replaces the flat blades) */
-.creative-aperture .aperture-blade{display:none!important}
-.photo-atom{position:absolute;inset:0;pointer-events:none;transform-style:flat}
-.photo-atom.pa-back{z-index:1}.creative-aperture{z-index:2}.photo-atom.pa-front{z-index:4}
-.photo-atom canvas{position:absolute;inset:0;width:100%;height:100%}
-.pa-card{position:absolute;left:0;top:0;width:var(--cw,92px);aspect-ratio:3/4;padding:4px 4px 14px;background:#f4f1ea;border-radius:3px;
-  box-shadow:0 14px 30px rgba(0,0,0,.55);will-change:transform,filter,opacity}
-.pa-card i{display:block;width:100%;height:100%;background-size:cover;background-position:center}
-.pa-card b{position:absolute;left:5px;right:5px;bottom:2px;font:600 6.5px "DM Mono",monospace;letter-spacing:.1em;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.creative-intro.blasting .photo-atom{transition:opacity .5s .35s,transform 1s cubic-bezier(.12,.75,.18,1);opacity:0;transform:scale(2.4)}
-@media(max-width:700px){.pa-card{--cw:62px;padding:3px 3px 10px}.pa-card b{font-size:5px}}
-.pa-card{--cw:80px}@media(max-width:700px){.pa-card{--cw:58px}}
 
 /* V65 — hero: "Work / Time" cheers illustration replaces the hearts */
 .hv-cheers{position:absolute;z-index:4;left:76%;top:30%;width:clamp(92px,8.6vw,150px);height:auto;transform-origin:50% 90%;
