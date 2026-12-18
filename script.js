@@ -411,7 +411,19 @@ document.querySelectorAll('.top-open-project').forEach(card=>{
 });
 
 /* V15 opening interaction: one deliberate first action, then normal portfolio. */
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+function resetScrollTop(){
+ const html=document.documentElement;
+ const prev=html.style.scrollBehavior;
+ html.style.scrollBehavior='auto';
+ window.scrollTo(0,0);
+ html.scrollTop=0;
+ document.body.scrollTop=0;
+ html.style.scrollBehavior=prev;
+}
+document.documentElement.classList.add('intro-active');
 document.body.classList.add('intro-active');
+resetScrollTop();
 const creativeIntro=document.querySelector('#creativeIntro');
 const introEnter=document.querySelector('#introEnter');
 const ideaObject=document.querySelector('#ideaObject');
@@ -419,14 +431,20 @@ let introOpened=false;
 function openCreativeIntro(){
  if(introOpened)return;
  introOpened=true;
+ if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+ resetScrollTop();
  creativeIntro.classList.add('blasting');
  if(typeof playIntroBlastSound === 'function') playIntroBlastSound();
  setTimeout(()=>{
+   resetScrollTop();
    creativeIntro.classList.add('exit');
+   document.documentElement.classList.remove('intro-active');
    document.body.classList.remove('intro-active');
+   requestAnimationFrame(resetScrollTop);
    setTimeout(()=>creativeIntro.remove(),950);
  },1750);
 }
+creativeIntro?.addEventListener('click',openCreativeIntro);
 introEnter?.addEventListener('click',openCreativeIntro);
 ideaObject?.addEventListener('click',openCreativeIntro);
 document.addEventListener('keydown',e=>{
