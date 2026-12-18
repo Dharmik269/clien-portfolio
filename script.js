@@ -1802,3 +1802,73 @@ function jbInit(root){
  frame(0);
 })();
 
+
+/* V71 — shelf planks: one per row, placed under that row's lowest box edge */
+(function(){
+ const stage=document.querySelector('.top-open-stage'); if(!stage)return;
+ const cards=[...stage.querySelectorAll('.object-project')]; if(!cards.length)return;
+ let planks=[];
+ function fit(){
+  const sr=stage.getBoundingClientRect(), sx=stage.scrollLeft, rows=new Map();
+  cards.forEach(c=>{const r=c.getBoundingClientRect(), key=Math.round(r.top);
+   const faces=c.querySelectorAll('.box-tray > div'); if(!faces.length)return;
+   const low=Math.max(...[...faces].map(e=>e.getBoundingClientRect().bottom));
+   const row=rows.get(key)||{l:1e9,r:-1e9,y:0}; row.l=Math.min(row.l,r.left); row.r=Math.max(row.r,r.right); row.y=Math.max(row.y,low); rows.set(key,row)});
+  planks.forEach(p=>p.remove()); planks=[];
+  rows.forEach(row=>{const p=document.createElement('div'); p.className='shelf-plank'; p.setAttribute('aria-hidden','true');
+   p.style.left=(row.l-sr.left+sx)+'px'; p.style.width=(row.r-row.l)+'px'; p.style.top=(row.y-sr.top-12)+'px';
+   stage.prepend(p); planks.push(p)});
+ }
+ let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,150)});
+ addEventListener('load',fit); setTimeout(fit,600); setTimeout(fit,2500);
+ if(document.fonts) document.fonts.ready.then(fit);
+})();
+
+/* V72 — hide the bar while scrolling down, bring it back on scroll up.
+   Main nav follows the page; the case-study CLOSE bar follows the case-study's own scroll. */
+(function(){
+ function autoHide(bar,getY,target){
+  if(!bar)return; let last=getY(), acc=0;
+  target.addEventListener('scroll',()=>{
+   const y=getY(), d=y-last; last=y;
+   if(y<80||document.querySelector('.menu-overlay.open')){bar.classList.remove('nav-hidden');acc=0;return}
+   acc=(Math.sign(d)===Math.sign(acc))?acc+d:d;
+   if(acc>12)bar.classList.add('nav-hidden'); else if(acc<-8)bar.classList.remove('nav-hidden');
+  },{passive:true});
+  return ()=>{bar.classList.remove('nav-hidden');last=getY();acc=0};
+ }
+ autoHide(document.querySelector('.nav'),()=>window.scrollY,window);
+ const modal=document.querySelector('#projectModal');
+ if(modal){const reset=autoHide(modal.querySelector('.modal-close'),()=>modal.scrollTop,modal);
+  new MutationObserver(()=>reset&&reset()).observe(modal,{attributes:true,attributeFilter:['class']});}
+})();
+
+/* V72 — keep the Work/Time bottles clear of "Portfolio." :
+   beside the title when there's room, otherwise sized to fit the gap above the CTA */
+(function(){
+ const hero=document.querySelector('.hero-v26'), title=hero&&hero.querySelector('.hv-portfolio'),
+       bot=hero&&hero.querySelector('.hv-cheers'), script=hero&&hero.querySelector('.hv-script');
+ if(!hero||!title||!bot||!script)return;
+ const P=['position','left','top','right','margin','width'];
+ const clear=()=>P.forEach(p=>bot.style.removeProperty(p));
+ function place(){
+  clear(); if(innerWidth<=900)return;
+  const hr=hero.getBoundingClientRect(), tr=title.getBoundingClientRect(), sr=script.getBoundingClientRect();
+  const GAP=28, W=Math.min(130,Math.max(90,innerWidth*.08)), H=W*520/460;
+  const room=hr.right-30-(tr.right+GAP);
+  if(room>=W){ // beside the dot, vertically centred on the title's lower half
+   bot.style.setProperty('position','absolute','important');
+   const or=(bot.offsetParent||hero).getBoundingClientRect();
+   const x=tr.right+GAP+Math.min(room-W,40)-or.left, y=tr.top+tr.height*.62-H/2;
+   bot.style.setProperty('left',x+'px','important');
+   bot.style.setProperty('top',(Math.max(y,tr.top)-or.top)+'px','important'); bot.style.setProperty('right','auto','important');
+   bot.style.setProperty('margin','0','important'); bot.style.setProperty('width',W+'px','important');
+  } else { // stays above the script line, shrunk to fit below the title
+   const avail=sr.top-tr.bottom-18-GAP, w=Math.max(0,Math.min(124,avail*460/520));
+   bot.style.setProperty('width',w+'px','important'); bot.style.opacity=w<50?'0':'';
+  }
+ }
+ let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(place,120)});
+ addEventListener('load',place); setTimeout(place,700); setTimeout(place,2500);
+ if(document.fonts)document.fonts.ready.then(place);
+})();
