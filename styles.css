@@ -3614,3 +3614,169 @@ body.intro-active .hv-cheers{opacity:0}
 .hv-cta .hv-cheers{position:static!important;display:block;margin:0 auto 18px!important;left:auto!important;right:auto!important;top:auto!important;
   width:clamp(84px,7.2vw,124px)!important}
 @media(max-width:900px){.hv-cta .hv-cheers{position:absolute!important;right:5%!important;left:auto!important;top:44%!important;margin:0!important;width:76px!important}}
+
+/* =========================================================
+   V70 — Dec 2026 refresh: sky-blue accents, personal photos,
+   resume links, contact redesign, bigger wall
+   ========================================================= */
+:root{--pink:#5cc8f5;--sky:#5cc8f5}
+.hv-glow{background:radial-gradient(ellipse 55% 60% at 52% 62%,rgba(247,238,42,.09),transparent 70%),radial-gradient(ellipse 35% 40% at 85% 85%,rgba(92,200,245,.10),transparent 70%)}
+
+/* ---- 01 hero: contact block ---- */
+.hv-contact{bottom:40px}
+.hv-label{display:flex!important;align-items:center;gap:12px;margin-bottom:16px!important}
+.hv-label::after{content:"";width:42px;height:1.5px;background:var(--sky);opacity:.8}
+.hv-clist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.hv-clist li{display:grid;grid-template-columns:34px 56px auto;align-items:center;gap:12px}
+.hv-ico{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(92,200,245,.55);display:grid;place-items:center;background:rgba(92,200,245,.06)}
+.hv-ico svg{width:16px;height:16px;fill:none;stroke:var(--sky);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hv-ck{font:500 9.5px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#8f8f8f}
+.hv-contact .hv-clist a{font:500 clamp(13px,1.12vw,16px)/1.2 Manrope,sans-serif;letter-spacing:.01em;color:#f2f0ea;text-decoration:none;
+  background:linear-gradient(var(--sky),var(--sky)) 0 100%/0 1.5px no-repeat;padding-bottom:3px;transition:background-size .35s,color .3s}
+.hv-contact .hv-clist a:hover{color:#fff;background-size:100% 1.5px}
+
+/* ---- 01 hero: resume + linkedin buttons ---- */
+.hv-social{gap:12px!important;margin-top:10px!important}
+.hv-social a.hv-soc{width:auto!important;display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 18px 0 6px;border-radius:999px;
+  border:1.5px solid rgba(92,200,245,.5);background:rgba(11,11,11,.35);color:#f2f0ea;text-decoration:none;
+  font:500 13px/1 Manrope,sans-serif;letter-spacing:.04em;transition:transform .3s,background .3s,color .3s,border-color .3s}
+.hv-soc svg{width:30px;height:30px;padding:7px;border-radius:50%;background:var(--sky);fill:none;stroke:#0d1418;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hv-social a.hv-soc:hover{transform:translateY(-3px);background:var(--sky);color:#0d1418;border-color:var(--sky)}
+.hv-social a.hv-soc:hover svg{background:#0d1418;stroke:var(--sky)}
+.hv-cta small{margin-top:2px}
+
+/* ---- 02 thinking: cutout portrait on the left ---- */
+.intro-photo{margin:0;position:relative}
+.intro-photo img{display:block;width:100%;height:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.6))}
+.intro-photo::before{content:"";position:absolute;left:8%;right:8%;top:6%;aspect-ratio:1;border-radius:50%;border:1px solid #2c2c2c;
+  background:radial-gradient(circle at 50% 45%,#1d1d1d,#0b0b0b 70%);z-index:-1}
+.intro-photo figcaption{position:absolute;right:2%;top:12%;font:10px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#cfcfcf;
+  padding:7px 11px;border:1px solid #3a3a3a;border-radius:999px;background:rgba(11,11,11,.7);backdrop-filter:blur(6px)}
+.intro-photo figcaption i{font-style:normal;margin-left:4px}
+@media(min-width:901px){
+  .intro{display:grid!important;grid-template-columns:minmax(280px,30%) 1fr!important;column-gap:clamp(28px,4vw,72px);align-items:end!important;padding-bottom:0!important;isolation:isolate}
+  .intro>.section-index{position:absolute;left:30px;top:130px}
+  .intro-photo{grid-column:1;grid-row:1;align-self:end;max-width:440px;width:100%;justify-self:start}
+  .intro-copy{grid-column:2;grid-row:1;align-self:center;padding-bottom:60px}
+  .intro .display.sm{font-size:clamp(40px,4.9vw,84px)!important}
+}
+@media(max-width:900px){.intro-photo{width:min(78%,360px);margin:30px auto 10px}.intro-photo figcaption{top:6%}}
+
+/* ---- 03 journey: arched mirror photo on the right ---- */
+.story-hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(24px,4vw,70px)}
+.story-photo{margin:0 clamp(0px,2vw,30px) 70px 0;width:clamp(220px,21vw,320px);transform:rotate(2.5deg);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.story-photo:hover{transform:rotate(0) translateY(-6px)}
+.sp-arch{display:block;padding:8px;border:1px solid rgba(245,243,238,.35);border-radius:999px 999px 20px 20px;background:#141414;box-shadow:0 40px 70px -30px rgba(0,0,0,.9)}
+.sp-arch img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 45%;border-radius:999px 999px 14px 14px}
+.story-photo figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:12px;font:9.5px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
+@media(max-width:900px){.story-hero{grid-template-columns:1fr}.story-photo{width:min(64%,280px);margin:0 auto 50px}}
+
+/* ---- 06 work that moved: neon photo on the left ---- */
+.ci-photo{margin:0;position:relative}
+.ci-frame{display:block;padding:9px;background:#141414;border:1px solid #2e2e2e;border-radius:18px;transform:rotate(-3deg);
+  box-shadow:0 0 0 1px rgba(255,60,80,.12),0 30px 80px -20px rgba(255,30,60,.35),0 40px 60px -30px rgba(0,0,0,.9);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.ci-photo:hover .ci-frame{transform:rotate(0) translateY(-6px)}
+.ci-frame img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%;border-radius:11px}
+.ci-photo figcaption{margin-top:18px;font:10px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#9a9a9a}
+.ci-photo figcaption i{font-style:normal;color:#ff5a6e;margin-left:4px}
+@media(min-width:901px){
+  .case-intro{grid-template-columns:minmax(260px,28%) 1fr!important;grid-template-rows:auto auto 1fr;column-gap:clamp(40px,6vw,110px);align-items:start!important;margin-top:20px!important}
+  .ci-photo{grid-column:1;grid-row:1/4;max-width:390px;width:100%}
+  .case-intro .eyebrow{grid-column:2;grid-row:1}
+  .case-intro h2{grid-column:2;grid-row:2;margin-top:34px!important}
+  .ci-side{grid-column:2;grid-row:3;align-self:end;margin:40px 0 0 auto!important}
+}
+@media(max-width:900px){.ci-photo{width:min(70%,320px);margin:10px auto 50px}}
+
+/* ---- 10 contact: typography, layout, chai photo ---- */
+.contact-wrap{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(30px,6vw,110px);align-items:center;margin-top:4vh}
+.contact-main{margin-top:0!important}
+.contact .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid #3a3a3a;border-radius:999px;font:10px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#f5f3ee}
+.contact .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.contact h2{font-size:clamp(60px,8.4vw,136px)!important;margin:28px 0 26px!important;color:#f4ede2}
+.contact h2 em{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.04em}
+.contact-sub{margin:0 0 40px!important;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.contact-sub span{font:italic 400 clamp(24px,2.3vw,34px)/1.1 "Playfair Display",Georgia,serif;color:#f5f3ee;letter-spacing:-.02em}
+.contact-sub small{font:10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:#8a8a8a;font-style:normal}
+.contact-list{list-style:none;margin:0;padding:0;border-top:1px solid #262626;max-width:640px}
+.contact-list li{display:grid;grid-template-columns:110px 1fr;align-items:center;border-bottom:1px solid #262626}
+.contact-list li>span{font:10px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:#7d7d7d}
+.contact-list a{display:flex;justify-content:space-between;align-items:center;padding:16px 4px;color:#f2f0ea;text-decoration:none;
+  font:500 clamp(17px,1.6vw,24px)/1.2 Manrope,sans-serif;letter-spacing:-.02em;transition:padding .4s cubic-bezier(.16,1,.3,1),color .3s}
+.contact-list a i{font-style:normal;font-size:.8em;color:#7d7d7d;transition:transform .4s,color .3s}
+.contact-list a:hover{padding-left:14px;color:#fff}
+.contact-list a:hover i{transform:translate(4px,-4px);color:#f5f3ee}
+.contact-photo{margin:0;justify-self:end;width:100%;max-width:380px}
+.cp-frame{display:block;padding:10px;background:#141414;border:1px solid #2e2e2e;border-radius:22px;transform:rotate(2.5deg);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.95);transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.contact-photo:hover .cp-frame{transform:rotate(0) translateY(-6px)}
+.cp-frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 40%;border-radius:14px}
+.contact-photo figcaption{display:flex;justify-content:space-between;margin-top:16px;font:9.5px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}
+.contact footer{margin-top:60px;padding-top:20px;border-top:1px solid #1f1f1f}
+@media(max-width:900px){.contact-wrap{grid-template-columns:1fr}.contact-photo{justify-self:center;max-width:320px}.contact-list li{grid-template-columns:84px 1fr}}
+
+/* ---- 04 the wall: list removed, wall goes wide & big ---- */
+@media(min-width:761px){
+  .wall-grid{display:block!important;position:relative;margin-top:clamp(16px,2vw,28px)!important}
+  .wall-side{position:absolute;left:0;top:0;z-index:6;max-width:24%;pointer-events:none}
+  .wall .wall-title-side{font-size:clamp(36px,3.5vw,60px)!important;margin-top:10px!important}
+  .wall .wall-title-side em{white-space:normal!important}
+  .wall .wall-stage.hexwall{container-type:size!important;width:100%!important;max-width:1440px!important;aspect-ratio:auto!important;
+    height:clamp(460px,calc(100vh - 230px),780px)!important;margin:0 auto!important}
+  .wall .hw-slot{width:min(38cqh,16cqw)!important;margin:0!important;translate:-50% -50%}
+  .wall .hw-c{width:min(50cqh,21cqw)!important}
+  .wall .hp-tl{left:28%!important;top:25%!important}.wall .hp-tr{left:72%!important;top:25%!important}
+  .wall .hp-l{left:10%!important;top:50%!important}.wall .hp-r{left:90%!important;top:50%!important}
+  .wall .hp-bl{left:28%!important;top:75%!important}.wall .hp-br{left:72%!important;top:75%!important}
+  .wall .hw-c{left:50%!important;top:50%!important}
+  .wall .wall-lamp{top:-26px!important;height:7px!important}.wall .wall-lamp::before{height:16px!important}.wall .wall-lamp::after{height:80px!important}
+  .hexwall .wall-frame{border-width:6px!important}
+}
+.sp-arch img,.ci-frame img,.cp-frame img,.intro-photo img{height:auto!important;max-width:100%}
+@media(min-width:901px){.ci-photo{margin-left:clamp(8px,1.2vw,20px)!important;margin-top:10px!important}.contact-photo{max-width:340px;margin-right:clamp(10px,2vw,36px)}}
+@media(max-width:760px){
+  .wall-grid{grid-template-columns:1fr!important}
+  .wall .wall-title-side{font-size:clamp(44px,13vw,64px)!important}
+  .hv-contact{margin-top:44px!important}
+  .hv-social a.hv-soc{height:38px;padding-right:14px;font-size:12px}
+  .hv-soc svg{width:26px;height:26px;padding:6px}
+  .hv-cta .hv-cheers{top:36%!important}
+}
+@media(max-width:760px){.hv-contact{padding-top:34px}}
+
+/* V71 — shelf: boxes stand ON the plank. Planks are drawn on the flat stage (outside the boxes' 3D space,
+   so they can never cut through a box) and placed by script under each row's lowest box edge. */
+.top-open-stage .object-project::before{display:none!important}
+.shelf-plank{position:absolute;z-index:0;height:26px;pointer-events:none;border-radius:2px;
+  background:linear-gradient(rgba(255,224,160,.45),rgba(255,224,160,.45)) 0 12px/100% 1px no-repeat,
+    linear-gradient(#4a3017,#76502a 12px,#8a5f32 12px,#5a3a1b 20px,#3a240f);
+  box-shadow:0 16px 24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,214,140,.18)}
+.top-open-stage .object-project{z-index:1}
+.top-open-stage .object-caption{margin-top:30px!important}
+
+/* V72 — nav bars hide on scroll down, return on scroll up */
+.nav{transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .35s}
+.nav.nav-hidden{transform:translateY(-110%);opacity:0;pointer-events:none}
+.project-modal .modal-close{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;color:#f2f0ea;
+  background:rgba(11,11,11,.72);border:1px solid rgba(242,240,234,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  letter-spacing:.1em;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .35s,background .3s}
+.project-modal .modal-close:hover{background:#f2f0ea;color:#0b0b0b}
+.project-modal .modal-close.nav-hidden{transform:translateY(-160%);opacity:0;pointer-events:none}
+@media(max-width:700px){.project-modal .modal-close{top:14px;padding:9px 14px}}
+/* V72 — cheers bottles get their own space (placed by script on desktop) */
+.hv-cheers{transition:opacity .4s}
+/* no leftover transform once open, so the CLOSE bar stays truly fixed */
+.project-modal.open{transform:none}
+
+/* V73 — hero tagline: vertical editorial line on the left edge, clear of the "My" swash */
+@media(min-width:901px){
+  .hero-v26 .hv-line{left:27px!important;top:96px!important;bottom:auto;writing-mode:vertical-rl;transform:rotate(180deg);
+    display:flex;align-items:center;gap:14px;white-space:nowrap;font:500 9.5px "DM Mono",monospace!important;letter-spacing:.16em!important;color:#bdbdb8;
+    max-height:calc(100% - 130px);overflow:hidden}
+  .hero-v26 .hv-line::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--y);box-shadow:0 0 12px rgba(247,238,42,.55);flex:none}
+  .hero-v26 .hv-line::after{content:"";width:1px;height:56px;background:linear-gradient(0deg,transparent,rgba(92,200,245,.85));flex:none}
+}
+@media(max-width:900px){
+  .hero-v26 .hv-line{display:flex;align-items:center;gap:10px;letter-spacing:.14em;color:#cfcfca}
+  .hero-v26 .hv-line::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--y);flex:none}
+}
