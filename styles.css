@@ -377,7 +377,7 @@
 .art-unep-3{background:#202020;color:#fff}
 
 /* V15 — cinematic creative opening */
-body.intro-active{overflow:hidden}
+html.intro-active,body.intro-active{overflow:hidden}
 .creative-intro{position:fixed;inset:0;z-index:9999;background:#111;display:flex;align-items:center;justify-content:center;color:#f2f0ea;overflow:hidden;cursor:default;transition:opacity .9s ease,visibility .9s}
 .creative-intro.exit{opacity:0;visibility:hidden;pointer-events:none}
 .intro-noise{position:absolute;inset:-50%;opacity:.08;background-image:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 80% 70%,#fff 0 1px,transparent 1.5px);background-size:7px 7px,11px 11px;animation:noiseMove .25s steps(2) infinite}
